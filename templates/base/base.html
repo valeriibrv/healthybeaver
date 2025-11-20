@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Beaver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'base/styles.css' %}">
+</head>
+<body>
+<nav class="top-nav">
+    <div class="logo">
+        <div class="beaver-head" aria-hidden="true">
+            <span class="ear ear-left"></span>
+            <span class="ear ear-right"></span>
+            <span class="face">
+                <span class="eye eye-left"></span>
+                <span class="eye eye-right"></span>
+                <span class="tooth"></span>
+            </span>
+        </div>
+        <div>
+            <strong>Healthy Beaver</strong>
+            <div class="tagline">Бобёр поможет построить кишечник. Только healthy материалы!</div>
+        </div>
+    </div>
+    <div class="nav-links">
+        {% if user.is_authenticated %}
+            <span class="nav-user">{{ user.username }}</span>
+            <a class="button ghost" href="{% url 'account:logout' %}">Выйти</a>
+        {% else %}
+            <a class="button ghost" href="{% url 'account:login' %}">Войти</a>
+            <a class="button" href="{% url 'account:signup' %}">Регистрация</a>
+        {% endif %}
+    </div>
+</nav>
+<main class="page">
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message message-{{ message.tags|default:'info' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+<script src="{% static 'base/app.js' %}" defer></script>
+</body>
+</html>

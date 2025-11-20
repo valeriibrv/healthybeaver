@@ -1,0 +1,78 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Привет, {{ user.first_name|default:user.username }}!</p>
+        <h1>Твой healthy streak: <span class="streak-number" data-streak="{{ profile.current_streak }}">{{ profile.current_streak }}</span></h1>
+        <p class="motivation" data-message="{{ motivation_message }}">{{ motivation_message }}</p>
+        <div class="stats">
+            <div class="stat">
+                <span class="label">Лучшая серия</span>
+                <span class="value">{{ profile.best_streak }}</span>
+            </div>
+            <div class="stat">
+                <span class="label">Всего приёмов</span>
+                <span class="value">{{ profile.meals_logged }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-beaver">
+        <div class="beaver-hero cheering" id="hero-beaver">
+            <div class="tail"></div>
+            <div class="body">
+                <div class="arm arm-left"></div>
+                <div class="arm arm-right"></div>
+                <div class="belly"></div>
+                <div class="eyes"></div>
+                <div class="nose"></div>
+                <div class="teeth"></div>
+            </div>
+        </div>
+        <div class="speech-bubble" id="beaver-speech" data-base="{{ motivation_message }}">{{ motivation_message }}</div>
+    </div>
+</section>
+<section class="dashboard-grid">
+    <article class="card form-card">
+        <h2>Запиши, что ты съел</h2>
+        <p class="subtitle">Бобёр отслеживает здоровое питание и не забывает про мотивацию.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="choice-grid">
+                {% for radio in form.is_healthy %}
+                    <label class="choice {{ radio.choice_value }}">
+                        {{ radio.tag }}
+                        <span>{{ radio.choice_label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            <label class="form-field">
+                <span>{{ form.description.label }}</span>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <small class="error">{{ form.description.errors|striptags }}</small>
+                {% endif %}
+            </label>
+            <button type="submit" class="button">Обновить стрик</button>
+        </form>
+    </article>
+    <article class="card streak-log">
+        <h2>Последние приёмы</h2>
+        <ul>
+            {% for log in logs %}
+                <li class="log-item {% if log.is_healthy %}log-healthy{% else %}log-unhealthy{% endif %}">
+                    <div>
+                        <strong>{% if log.is_healthy %}Healthy{% else %}Unhealthy{% endif %}</strong>
+                        <span>{{ log.created_at|date:'d E H:i' }}</span>
+                    </div>
+                    {% if log.description %}
+                        <p>{{ log.description }}</p>
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li class="log-item">Записей ещё нет — сделай первый здоровый укус!</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}

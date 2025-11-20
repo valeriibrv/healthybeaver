@@ -1,0 +1,38 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<section class="auth-grid">
+    <div class="auth-panel">
+        <h1>Возвращайся к здоровому стрику</h1>
+        <p class="subtitle">Бобёр уже приготовил тёплый привет.</p>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label class="form-field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small class="error">{{ field.errors|striptags }}</small>
+                    {% endif %}
+                </label>
+            {% endfor %}
+            <button class="button" type="submit">Войти</button>
+        </form>
+        <p class="switch">Впервые тут? <a href="{% url 'account:signup' %}">Создай аккаунт</a></p>
+    </div>
+    <div class="mascot-panel">
+        <div class="beaver-hero" aria-hidden="true">
+            <div class="tail"></div>
+            <div class="body">
+                <div class="arm arm-left"></div>
+                <div class="arm arm-right"></div>
+                <div class="belly"></div>
+                <div class="eyes"></div>
+                <div class="nose"></div>
+                <div class="teeth"></div>
+            </div>
+        </div>
+        <p class="mascot-phrase">«Каждый здоровый перекус строит мою дамбу счастья!»</p>
+    </div>
+</section>
+{% endblock %}
